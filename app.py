@@ -187,6 +187,56 @@ def show_savings_goal(df):
         st.success("Goal reached. Time to set the next one.")
 
 
+
+def show_insights(df):
+    st.subheader("Insights")
+    for line in generate_insights(df):
+        st.write(f"- {line}")
+    recurring = detect_recurring(df)
+    st.subheader("Recurring items")
+    if recurring.empty:
+        st.info("No description repeats three or more times in this filter.")
+    else:
+        display = recurring.copy()
+        display["typical_amount"] = display["typical_amount"].map(format_pkr)
+        display["estimated_monthly"] = display["estimated_monthly"].map(format_pkr)
+        display["average_gap_days"] = display["average_gap_days"].round(1)
+        display["last_date"] = pd.to_datetime(display["last_date"]).dt.strftime("%Y-%m-%d")
+        st.dataframe(display, hide_index=True, width="stretch")
+    change = category_change(df)
+    if not change.empty:
+        st.subheader("Category change, latest month vs previous")
+        display = change.copy()
+        for column in ("previous", "latest", "change"):
+            display[column] = display[column].map(format_pkr)
+        display["change_percent"] = display["change_percent"].map(format_percent)
+        st.dataframe(display, hide_index=True, width="stretch")
+
+
+def show_tables(df):
+    st.subheader("Top expenses")
+    top = top_expenses(df, limit=10)
+    if top.empty:
+        st.info("No expenses in the current filter.")
+    else:
+        display = top.copy()
+        display["date"] = display["date"].dt.strftime("%Y-%m-%d")
+        display["amount"] = display["amount"].map(format_pkr)
+        st.dataframe(display, hide_index=True, width="stretch")
+    st.subheader("Transactions")
+    display = df.copy()
+    if not display.empty:
+        display["date"] = display["date"].dt.strftime("%Y-%m-%d")
+        display["amount"] = display["amount"].map(format_pkr)
+    st.dataframe(display, hide_index=True, width="stretch")
+    st.download_button(
+        "Download filtered transactions as CSV",
+        data=to_csv_bytes(df),
+        file_name="budgetboard-filtered.csv",
+        mime="text/csv",
+    )
+
+
 def main():
     st.set_page_config(page_title="BudgetBoard", page_icon="💰", layout="wide")
     st.title("BudgetBoard")
@@ -201,7 +251,8 @@ def main():
     show_charts(filtered)
     show_budgets(filtered)
     show_savings_goal(filtered)
-    # SECTIONS
+    show_insights(filtered)
+    show_tables(filtered)
     st.divider()
     st.caption("Amounts are in Pakistani rupees. Sample data is illustrative, not financial advice.")
 
