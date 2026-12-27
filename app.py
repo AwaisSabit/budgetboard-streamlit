@@ -126,6 +126,67 @@ def show_charts(df):
     st.bar_chart(weekday.set_index("weekday")["amount"])
 
 
+
+def show_budgets(df):
+    st.subheader("Budget vs actual")
+    st.caption(
+        "Budgets are monthly. For a fair comparison, filter the date range "
+        "to a single month. Edit any budget below and the table updates."
+    )
+    expense_categories = sorted(df.loc[df["type"] == "expense", "category"].unique())
+    categories = sorted(set(DEFAULT_BUDGETS) | set(expense_categories))
+    budgets = {}
+    with st.expander("Edit monthly budgets (Rs)"):
+        editor_columns = st.columns(3)
+        for index, category in enumerate(categories):
+            with editor_columns[index % 3]:
+                budgets[category] = st.number_input(
+                    category, min_value=0, step=1000,
+                    value=int(DEFAULT_BUDGETS.get(category, 10000)),
+                    key=f"budget-{category}",
+                )
+    comparison = budget_vs_actual(df, budgets)
+    totals = budget_summary(comparison)
+    columns = st.columns(3)
+    columns[0].metric("Total budget", format_pkr(totals["total_budget"]))
+    columns[1].metric("Total spent", format_pkr(totals["total_actual"]))
+    columns[2].metric("Categories over budget", totals["over_budget_count"])
+    if not comparison.empty:
+        chart = comparison.set_index("category")[["budget", "actual"]]
+        st.bar_chart(chart)
+        display = comparison.copy()
+        for column in ("budget", "actual", "remaining"):
+            display[column] = display[column].map(format_pkr)
+        display["percent_used"] = display["percent_used"].map(format_percent)
+        st.dataframe(display, hide_index=True, width="stretch")
+
+
+def show_savings_goal(df):
+    st.subheader("Savings goal")
+    stats = summary(df)
+    columns = st.columns(3)
+    with columns[0]:
+        goal = st.number_input("Goal amount (Rs)", min_value=1000, step=10000, value=500000)
+    with columns[1]:
+        saved = st.number_input(
+            "Already saved (Rs)", min_value=0, step=5000,
+            value=int(max(stats["net"], 0)),
+        )
+    with columns[2]:
+        months = st.number_input("Months to reach it", min_value=1, max_value=120, value=12)
+    progress = savings_goal_progress(saved, goal)
+    st.progress(progress["progress_fraction"])
+    st.write(
+        f"{format_pkr(progress['current'])} of {format_compact_pkr(progress['goal'])} "
+        f"({format_percent(progress['percent'])}). "
+        f"Remaining: {format_pkr(progress['remaining'])}. "
+        f"Save {format_pkr(required_monthly_saving(saved, goal, months))} per month "
+        f"for {int(months)} months to reach it."
+    )
+    if progress["reached"]:
+        st.success("Goal reached. Time to set the next one.")
+
+
 def main():
     st.set_page_config(page_title="BudgetBoard", page_icon="💰", layout="wide")
     st.title("BudgetBoard")
@@ -138,6 +199,8 @@ def main():
         return
     show_kpis(filtered)
     show_charts(filtered)
+    show_budgets(filtered)
+    show_savings_goal(filtered)
     # SECTIONS
     st.divider()
     st.caption("Amounts are in Pakistani rupees. Sample data is illustrative, not financial advice.")
