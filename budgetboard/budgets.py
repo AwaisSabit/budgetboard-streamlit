@@ -82,3 +82,28 @@ def budget_summary(comparison):
         "total_remaining": float(comparison["remaining"].sum()),
         "over_budget_count": int((comparison["status"] == "Over budget").sum()),
     }
+
+def savings_goal_progress(current_saved, goal_amount):
+    """Progress towards a savings goal, with a capped bar fraction."""
+    current = float(current_saved)
+    goal = float(goal_amount)
+    if goal <= 0:
+        raise ValueError("Savings goal must be greater than zero.")
+    if current < 0:
+        raise ValueError("Amount saved cannot be negative.")
+    fraction = current / goal
+    return {
+        "current": current, "goal": goal,
+        "remaining": max(goal - current, 0.0),
+        "percent": fraction,
+        "progress_fraction": min(max(fraction, 0.0), 1.0),
+        "reached": current >= goal,
+    }
+
+
+def required_monthly_saving(current_saved, goal_amount, months):
+    """How much to save each month to reach the goal in the given time."""
+    if int(months) <= 0:
+        raise ValueError("Months must be at least 1.")
+    remaining = max(float(goal_amount) - float(current_saved), 0.0)
+    return remaining / int(months)
