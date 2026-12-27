@@ -137,6 +137,7 @@ def main():
         st.warning("No transactions match the current filters. Widen the date range or clear the search.")
         return
     show_kpis(filtered)
+    show_charts(filtered)
     # SECTIONS
     st.divider()
     st.caption("Amounts are in Pakistani rupees. Sample data is illustrative, not financial advice.")
