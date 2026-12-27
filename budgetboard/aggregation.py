@@ -50,3 +50,73 @@ def summary(df):
         "largest_expense": float(expense_rows["amount"].max()) if len(expense_rows) else 0.0,
         "average_expense": float(expense_rows["amount"].mean()) if len(expense_rows) else 0.0,
     }
+
+def category_breakdown(df, txn_type="expense"):
+    """Total, share and count per category for one transaction type."""
+    columns = ["category", "amount", "share", "count"]
+    if df is None or df.empty:
+        return pd.DataFrame(columns=columns)
+    rows = df[df["type"] == txn_type]
+    if rows.empty:
+        return pd.DataFrame(columns=columns)
+    grouped = (
+        rows.groupby("category")["amount"]
+        .agg(amount="sum", count="count")
+        .reset_index()
+        .sort_values("amount", ascending=False)
+        .reset_index(drop=True)
+    )
+    total = grouped["amount"].sum()
+    grouped["share"] = grouped["amount"] / total if total else 0.0
+    return grouped[columns]
+
+
+def monthly_trend(df):
+    """One row per month with income, expenses and net (zero-filled)."""
+    columns = ["month", "income", "expenses", "net"]
+    if df is None or df.empty:
+        return pd.DataFrame(columns=columns)
+    work = df.assign(month=df["date"].dt.to_period("M").astype(str))
+    pivot = work.pivot_table(
+        index="month", columns="type", values="amount",
+        aggfunc="sum", fill_value=0.0,
+    ).reset_index()
+    for column in ("income", "expense"):
+        if column not in pivot.columns:
+            pivot[column] = 0.0
+    pivot = pivot.rename(columns={"expense": "expenses"})
+    pivot["net"] = pivot["income"] - pivot["expenses"]
+    return pivot[columns].sort_values("month").reset_index(drop=True)
+
+
+def top_expenses(df, limit=10):
+    """The largest expense rows, biggest first."""
+    if df is None or df.empty or limit <= 0:
+        return df.iloc[0:0].copy() if df is not None else pd.DataFrame()
+    expenses = df[df["type"] == "expense"]
+    return expenses.nlargest(limit, "amount").reset_index(drop=True)
+
+
+def spending_by_weekday(df):
+    """Average expense total per weekday, Monday first."""
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    result = pd.DataFrame({"weekday": days, "amount": [0.0] * 7})
+    if df is None or df.empty:
+        return result
+    expenses = df[df["type"] == "expense"].copy()
+    if expenses.empty:
+        return result
+    expenses["weekday"] = expenses["date"].dt.day_name()
+    totals = expenses.groupby("weekday")["amount"].sum()
+    result["amount"] = result["weekday"].map(totals).fillna(0.0)
+    return result
+
+
+def to_csv_bytes(df):
+    """Export transactions as CSV bytes in the documented format."""
+    if df is None or df.empty:
+        return b"date,description,category,amount,type\n"
+    export = df.sort_values(["date", "description"]).copy()
+    export["date"] = export["date"].dt.strftime("%Y-%m-%d")
+    export["amount"] = export["amount"].round(2)
+    return export[["date", "description", "category", "amount", "type"]].to_csv(index=False).encode("utf-8")
