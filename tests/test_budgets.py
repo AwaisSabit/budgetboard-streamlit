@@ -1,7 +1,8 @@
 import pytest
 
 from budgetboard.budgets import (
-    budget_status, budget_summary, budget_vs_actual, validate_budgets,
+    budget_status, budget_summary, budget_vs_actual, required_monthly_saving,
+    savings_goal_progress, validate_budgets,
 )
 from budgetboard.parsing import load_transactions
 
@@ -46,3 +47,30 @@ def test_budget_summary_totals():
     totals = budget_summary(budget_vs_actual(df, {"Housing": 45000, "Groceries": 10000}))
     assert totals["total_budget"] == 55000
     assert totals["over_budget_count"] == 1
+
+def test_savings_goal_progress():
+    progress = savings_goal_progress(75000, 300000)
+    assert progress["percent"] == pytest.approx(0.25)
+    assert progress["remaining"] == 225000
+    assert progress["reached"] is False
+
+
+def test_savings_goal_reached_caps_bar():
+    progress = savings_goal_progress(400000, 300000)
+    assert progress["reached"] is True
+    assert progress["progress_fraction"] == 1.0
+    assert progress["remaining"] == 0
+
+
+def test_savings_goal_invalid_values():
+    with pytest.raises(ValueError):
+        savings_goal_progress(100, 0)
+    with pytest.raises(ValueError):
+        savings_goal_progress(-5, 100)
+
+
+def test_required_monthly_saving():
+    assert required_monthly_saving(60000, 300000, 12) == 20000
+    assert required_monthly_saving(300000, 300000, 12) == 0
+    with pytest.raises(ValueError):
+        required_monthly_saving(0, 100, 0)
