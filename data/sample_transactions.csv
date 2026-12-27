@@ -1,0 +1,112 @@
+date,description,category,amount,type
+2025-07-01,Monthly salary,Salary,185000,income
+2025-07-03,House rent,Housing,55000,expense
+2025-07-05,Electricity bill,Utilities,9800,expense
+2025-07-06,Internet bill,Utilities,3500,expense
+2025-07-07,Mobile phone bill,Utilities,1800,expense
+2025-07-08,Groceries at local store,Groceries,16800,expense
+2025-07-09,Books and learning material,Education,3200,expense
+2025-07-10,Fuel for car,Transport,9000,expense
+2025-07-12,Family dinner out,Dining,6400,expense
+2025-07-14,Freelance project payment,Freelance,42000,income
+2025-07-15,Gym membership,Health,5000,expense
+2025-07-16,Pharmacy items,Health,2300,expense
+2025-07-18,Groceries at local store,Groceries,12400,expense
+2025-07-22,Fuel for car,Transport,7500,expense
+2025-07-25,Tea and snacks with friends,Dining,1600,expense
+2025-07-26,Movie tickets,Entertainment,2400,expense
+2025-07-27,Household supplies,Household,4100,expense
+2025-07-28,Charity donation,Giving,5000,expense
+2025-08-01,Monthly salary,Salary,186000,income
+2025-08-03,House rent,Housing,55000,expense
+2025-08-05,Electricity bill,Utilities,10450,expense
+2025-08-06,Internet bill,Utilities,3500,expense
+2025-08-07,Mobile phone bill,Utilities,1950,expense
+2025-08-08,Groceries at local store,Groceries,17220,expense
+2025-08-09,Books and learning material,Education,4000,expense
+2025-08-10,Fuel for car,Transport,9300,expense
+2025-08-11,Car service,Transport,14500,expense
+2025-08-12,Family dinner out,Dining,6650,expense
+2025-08-15,Gym membership,Health,5000,expense
+2025-08-16,Pharmacy items,Health,2750,expense
+2025-08-18,Groceries at local store,Groceries,13100,expense
+2025-08-22,Fuel for car,Transport,8400,expense
+2025-08-25,Tea and snacks with friends,Dining,1800,expense
+2025-08-26,Movie tickets,Entertainment,2400,expense
+2025-08-27,Household supplies,Household,4280,expense
+2025-08-28,Charity donation,Giving,5000,expense
+2025-09-01,Monthly salary,Salary,187000,income
+2025-09-03,House rent,Housing,55000,expense
+2025-09-05,Electricity bill,Utilities,11100,expense
+2025-09-06,Internet bill,Utilities,3500,expense
+2025-09-07,Mobile phone bill,Utilities,2100,expense
+2025-09-08,Groceries at local store,Groceries,17640,expense
+2025-09-09,Books and learning material,Education,3200,expense
+2025-09-10,Fuel for car,Transport,9600,expense
+2025-09-12,Family dinner out,Dining,6900,expense
+2025-09-14,Freelance project payment,Freelance,49000,income
+2025-09-15,Gym membership,Health,5000,expense
+2025-09-16,Pharmacy items,Health,3200,expense
+2025-09-18,Groceries at local store,Groceries,13800,expense
+2025-09-20,Online course sales,Freelance,20300,income
+2025-09-22,Fuel for car,Transport,7500,expense
+2025-09-25,Tea and snacks with friends,Dining,2000,expense
+2025-09-26,Movie tickets,Entertainment,2400,expense
+2025-09-27,Household supplies,Household,4460,expense
+2025-09-28,Charity donation,Giving,5000,expense
+2025-10-01,Monthly salary,Salary,188000,income
+2025-10-03,House rent,Housing,55000,expense
+2025-10-05,Electricity bill,Utilities,11750,expense
+2025-10-06,Internet bill,Utilities,3500,expense
+2025-10-07,Mobile phone bill,Utilities,1800,expense
+2025-10-08,Groceries at local store,Groceries,18060,expense
+2025-10-09,Books and learning material,Education,4000,expense
+2025-10-10,Fuel for car,Transport,9900,expense
+2025-10-12,Family dinner out,Dining,7150,expense
+2025-10-15,Gym membership,Health,5000,expense
+2025-10-16,Pharmacy items,Health,2300,expense
+2025-10-18,Groceries at local store,Groceries,12400,expense
+2025-10-19,Winter clothes,Shopping,15800,expense
+2025-10-22,Fuel for car,Transport,8400,expense
+2025-10-25,Tea and snacks with friends,Dining,2200,expense
+2025-10-26,Movie tickets,Entertainment,2400,expense
+2025-10-27,Household supplies,Household,4640,expense
+2025-10-28,Charity donation,Giving,5000,expense
+2025-11-01,Monthly salary,Salary,189000,income
+2025-11-03,House rent,Housing,55000,expense
+2025-11-05,Electricity bill,Utilities,12400,expense
+2025-11-06,Internet bill,Utilities,3500,expense
+2025-11-07,Mobile phone bill,Utilities,1950,expense
+2025-11-08,Groceries at local store,Groceries,18480,expense
+2025-11-09,Books and learning material,Education,3200,expense
+2025-11-10,Fuel for car,Transport,10200,expense
+2025-11-11,Car service,Transport,14500,expense
+2025-11-12,Family dinner out,Dining,7400,expense
+2025-11-14,Freelance project payment,Freelance,56000,income
+2025-11-15,Gym membership,Health,5000,expense
+2025-11-16,Pharmacy items,Health,2750,expense
+2025-11-18,Groceries at local store,Groceries,13100,expense
+2025-11-22,Fuel for car,Transport,7500,expense
+2025-11-25,Tea and snacks with friends,Dining,1600,expense
+2025-11-26,Movie tickets,Entertainment,2400,expense
+2025-11-27,Household supplies,Household,4820,expense
+2025-11-28,Charity donation,Giving,5000,expense
+2025-12-01,Monthly salary,Salary,190000,income
+2025-12-03,House rent,Housing,55000,expense
+2025-12-05,Electricity bill,Utilities,13050,expense
+2025-12-06,Internet bill,Utilities,3500,expense
+2025-12-07,Mobile phone bill,Utilities,2100,expense
+2025-12-08,Groceries at local store,Groceries,18900,expense
+2025-12-09,Books and learning material,Education,4000,expense
+2025-12-10,Fuel for car,Transport,10500,expense
+2025-12-12,Family dinner out,Dining,7650,expense
+2025-12-15,Gym membership,Health,5000,expense
+2025-12-16,Pharmacy items,Health,3200,expense
+2025-12-18,Groceries at local store,Groceries,13800,expense
+2025-12-20,Online course sales,Freelance,23000,income
+2025-12-21,Gift for family,Shopping,9500,expense
+2025-12-22,Fuel for car,Transport,8400,expense
+2025-12-25,Tea and snacks with friends,Dining,1800,expense
+2025-12-26,Movie tickets,Entertainment,2400,expense
+2025-12-27,Household supplies,Household,5000,expense
+2025-12-28,Charity donation,Giving,5000,expense
