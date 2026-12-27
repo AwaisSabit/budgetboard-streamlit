@@ -44,7 +44,8 @@ date,description,category,amount,type
 - `category` and `description` are optional; missing values become
   `Uncategorized` and `Transaction`. Only `date` and `amount` are required.
 
-See `data/sample_transactions.csv` for a full example.
+See `data/sample_transactions.csv` for a full example and
+`docs/csv-format.md` for the format in detail.
 
 ## Run it
 
