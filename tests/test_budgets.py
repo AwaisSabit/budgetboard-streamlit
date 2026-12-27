@@ -1,8 +1,9 @@
 import pytest
 
 from budgetboard.budgets import (
-    budget_status, budget_summary, budget_vs_actual, required_monthly_saving,
-    savings_goal_progress, validate_budgets,
+    available_months, budget_status, budget_summary, budget_vs_actual,
+    filter_to_month, required_monthly_saving, savings_goal_progress,
+    validate_budgets,
 )
 from budgetboard.parsing import load_transactions
 
@@ -74,3 +75,38 @@ def test_required_monthly_saving():
     assert required_monthly_saving(300000, 300000, 12) == 0
     with pytest.raises(ValueError):
         required_monthly_saving(0, 100, 0)
+
+
+MULTI_MONTH = """date,description,category,amount,type
+2025-11-03,Rent,Housing,40000,expense
+2025-11-08,Groceries,Groceries,10000,expense
+2025-12-01,Salary,Salary,100000,income
+2025-12-03,Rent,Housing,42000,expense
+2025-12-08,Groceries,Groceries,12000,expense
+"""
+
+
+def test_available_months_oldest_first():
+    df = load_transactions(MULTI_MONTH)
+    assert available_months(df) == ["2025-11", "2025-12"]
+    assert available_months(df.iloc[0:0]) == []
+
+
+def test_filter_to_month_keeps_one_month():
+    df = load_transactions(MULTI_MONTH)
+    december = filter_to_month(df, "2025-12")
+    assert len(december) == 3
+    assert december["date"].dt.strftime("%Y-%m").unique().tolist() == ["2025-12"]
+
+
+def test_budget_comparison_defaults_to_latest_month_not_all_months():
+    # Regression: monthly budgets must not be compared against several
+    # months of spending added together.
+    df = load_transactions(MULTI_MONTH)
+    latest = available_months(df)[-1]
+    result = budget_vs_actual(
+        filter_to_month(df, latest), {"Housing": 45000, "Groceries": 10000}
+    )
+    by_category = result.set_index("category")
+    assert by_category.loc["Housing", "actual"] == 42000
+    assert by_category.loc["Groceries", "actual"] == 12000

@@ -83,6 +83,24 @@ def budget_summary(comparison):
         "over_budget_count": int((comparison["status"] == "Over budget").sum()),
     }
 
+def available_months(df):
+    """Sorted 'YYYY-MM' month labels present in the data, oldest first."""
+    if df is None or df.empty:
+        return []
+    return sorted(df["date"].dt.strftime("%Y-%m").unique())
+
+
+def filter_to_month(df, month):
+    """Rows whose date falls in the given 'YYYY-MM' month.
+
+    Budgets are monthly figures, so the budget comparison runs on one
+    month at a time instead of every month in the current filter.
+    """
+    if df is None or df.empty:
+        return df
+    return df[df["date"].dt.strftime("%Y-%m") == month]
+
+
 def savings_goal_progress(current_saved, goal_amount):
     """Progress towards a savings goal, with a capped bar fraction."""
     current = float(current_saved)

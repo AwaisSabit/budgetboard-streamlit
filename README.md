@@ -88,8 +88,9 @@ tests/                    pytest suite for the logic package
 
 - One currency (PKR) and one user; no accounts, database or bank sync.
   Uploaded data lives only in the browser session.
-- Budgets compare against whatever period is filtered; they are monthly
-  figures, so filter to a single month for a true monthly view.
+- Budgets are monthly figures. The budget section compares against one
+  month at a time and starts on the latest month in the current filter;
+  pick another month there to compare that month instead.
 - Recurring detection matches repeated descriptions; it cannot tell a
   subscription from a habit with the same wording.
 - Charts use Streamlit's built-in charting to keep dependencies light,

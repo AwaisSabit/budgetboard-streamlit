@@ -12,8 +12,8 @@ from budgetboard.aggregation import (
     summary, to_csv_bytes, top_expenses,
 )
 from budgetboard.budgets import (
-    DEFAULT_BUDGETS, budget_summary, budget_vs_actual, required_monthly_saving,
-    savings_goal_progress,
+    DEFAULT_BUDGETS, available_months, budget_summary, budget_vs_actual,
+    filter_to_month, required_monthly_saving, savings_goal_progress,
 )
 from budgetboard.formatting import format_compact_pkr, format_percent, format_pkr
 from budgetboard.insights import category_change, detect_recurring, generate_insights
@@ -129,11 +129,20 @@ def show_charts(df):
 
 def show_budgets(df):
     st.subheader("Budget vs actual")
-    st.caption(
-        "Budgets are monthly. For a fair comparison, filter the date range "
-        "to a single month. Edit any budget below and the table updates."
+    months = available_months(df)
+    month = st.selectbox(
+        "Budget month", months, index=len(months) - 1,
+        help="Budgets are monthly, so this section compares against one "
+             "month at a time. It starts on the latest month in your filter.",
     )
-    expense_categories = sorted(df.loc[df["type"] == "expense", "category"].unique())
+    st.caption(
+        f"Comparing {month} spending against monthly budgets. "
+        "Edit any budget below and the table updates."
+    )
+    month_df = filter_to_month(df, month)
+    expense_categories = sorted(
+        month_df.loc[month_df["type"] == "expense", "category"].unique()
+    )
     categories = sorted(set(DEFAULT_BUDGETS) | set(expense_categories))
     budgets = {}
     with st.expander("Edit monthly budgets (Rs)"):
@@ -145,7 +154,7 @@ def show_budgets(df):
                     value=int(DEFAULT_BUDGETS.get(category, 10000)),
                     key=f"budget-{category}",
                 )
-    comparison = budget_vs_actual(df, budgets)
+    comparison = budget_vs_actual(month_df, budgets)
     totals = budget_summary(comparison)
     columns = st.columns(3)
     columns[0].metric("Total budget", format_pkr(totals["total_budget"]))
